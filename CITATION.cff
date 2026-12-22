@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this data, please cite it as below."
-title: "Infinitrade research data"
+title: "Infinitrade public research and code"
 type: dataset
 authors:
   - name: "Infinitrade"
   - family-names: "Dundas"
     given-names: "David"
 license: CC-BY-4.0
-repository-code: "https://github.com/dundas/infinitrade-research-data"
+repository-code: "https://github.com/dundas/infinitrade-public"
 date-released: "2026-12-22"

@@ -1,28 +1,13 @@
-# Infinitrade research data
+# Infinitrade public
 
-The data behind Infinitrade's published research, one folder per study. Each folder has the CSV files, a README that defines every column, says how the data was made and what it can't tell you, and a `datapackage.json` describing the files.
+The public home for Infinitrade's research and, over time, its code.
 
-## Datasets
-
-| Folder | Study | Published |
+| Folder | What's in it | Licence |
 |---|---|---|
-| [selling-puts-vs-buying-2026-12](selling-puts-vs-buying-2026-12/) | Selling puts vs buying the stock every month: SPY and ten large US stocks, March 2022 to December 2026 | December 2026 |
+| [research/](research/) | The data behind each published study, one folder per study, with a README that defines every column and lists what the data can't tell you | [CC BY 4.0](research/LICENSE) |
 
-## What is and isn't here
+Code will be added in its own folder with its own licence.
 
-- **Derived results only.** Option quotes and share prices come from data vendors and are not redistributed. Each README names the sources.
-- **The code is not public yet.** Each README gives the code version used, so results can be traced when it is.
-- **Limits come first.** Each README lists what its data can't support. Read it before you use the numbers.
-- Nothing here is a forecast, a recommendation or personal financial advice.
+Nothing here is a forecast, a recommendation or personal financial advice.
 
-## Licence
-
-The data is licensed under [Creative Commons Attribution 4.0](LICENSE) (CC BY 4.0). You can share and adapt it, including commercially, if you credit Infinitrade and link to this repository.
-
-## Citing
-
-See [CITATION.cff](CITATION.cff), or: Infinitrade (2026). *Selling puts vs buying the stock every month* [data set]. https://github.com/dundas/infinitrade-research-data
-
-## Corrections
-
-If you find an error, open an issue. Corrections are made in a new commit, and the README of the affected dataset says what changed.
+Found an error? Open an issue.
