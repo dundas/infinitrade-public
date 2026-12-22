@@ -1,0 +1,151 @@
+{
+  "name": "selling-puts-vs-buying-2026-12",
+  "title": "Selling puts vs buying the stock every month (December 2026)",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "description": "Derived results only. Fractions, not percentages. See README.md for definitions, limits and what is withheld.",
+  "resources": [
+    {
+      "name": "starts",
+      "path": "starts.csv",
+      "format": "csv",
+      "description": "One row per 12-month window: the plan against buying the stock every month.",
+      "schema": {
+        "fields": [
+          {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
+            "name": "start_date",
+            "type": "date"
+          },
+          {
+            "name": "end_date",
+            "type": "date"
+          },
+          {
+            "name": "stock_move_12m",
+            "type": "number"
+          },
+          {
+            "name": "max_rise_in_window",
+            "type": "number"
+          },
+          {
+            "name": "max_drop_in_window",
+            "type": "number"
+          },
+          {
+            "name": "plan_vs_buy_monthly",
+            "type": "number"
+          },
+          {
+            "name": "contributions",
+            "type": "integer"
+          },
+          {
+            "name": "puts_sold",
+            "type": "integer"
+          },
+          {
+            "name": "puts_assigned",
+            "type": "integer"
+          },
+          {
+            "name": "avg_share_in_cash",
+            "type": "number"
+          },
+          {
+            "name": "plan_money_weighted_return",
+            "type": "number"
+          },
+          {
+            "name": "buy_monthly_money_weighted_return",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stocks",
+      "path": "stocks.csv",
+      "format": "csv",
+      "description": "Per-ticker summary.",
+      "schema": {
+        "fields": [
+          {
+            "name": "ticker",
+            "type": "string"
+          },
+          {
+            "name": "starts",
+            "type": "integer"
+          },
+          {
+            "name": "median_plan_vs_buy_monthly",
+            "type": "number"
+          },
+          {
+            "name": "share_of_starts_ahead",
+            "type": "number"
+          },
+          {
+            "name": "price_growth_per_year",
+            "type": "number"
+          },
+          {
+            "name": "annualised_volatility",
+            "type": "number"
+          },
+          {
+            "name": "median_stock_move_12m",
+            "type": "number"
+          },
+          {
+            "name": "share_of_starts_stock_rose_over_30pct",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "buckets",
+      "path": "buckets.csv",
+      "format": "csv",
+      "description": "Windows grouped by the stock's own 12-month move.",
+      "schema": {
+        "fields": [
+          {
+            "name": "stock_move_from",
+            "type": "number"
+          },
+          {
+            "name": "stock_move_to",
+            "type": "number"
+          },
+          {
+            "name": "starts",
+            "type": "integer"
+          },
+          {
+            "name": "median_plan_vs_buy_monthly",
+            "type": "number"
+          },
+          {
+            "name": "share_of_starts_ahead",
+            "type": "number"
+          },
+          {
+            "name": "worst_plan_vs_buy_monthly",
+            "type": "number"
+          }
+        ]
+      }
+    }
+  ]
+}
