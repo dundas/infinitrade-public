@@ -1,17 +1,20 @@
 # Selling puts vs buying the stock every month (dataset, December 2026)
 
-Derived results behind the article "Getting paid to wait". Code version: commit 67dd9b923 of Infinitrade's research repository (private for now), scripts/options-sprint/backtest/: put-entry-run.ts and put-entry-run-spy.ts choose each put from the quotes (expiration, strike, the 15:45 bid; for the ten stocks, the earnings skip). SPY's script can also price 2013 to 2022 from modelled marks; those rows are not in this dataset, which uses quoted bids only; put-entry-lib.ts runs the accounts; put-entry-profile.ts and put-entry-dataset.ts build these files.
+Derived results behind the article "Getting paid to wait". Original calculation version: commit 67dd9b923 of Infinitrade's research repository (private for now), scripts/options-sprint/backtest/: put-entry-run.ts and put-entry-run-spy.ts choose each put from the quotes (expiration, strike, the 15:45 bid; for the ten stocks, the earnings skip). SPY's script can also price 2013 to 2022 from modelled marks; those rows are not in this dataset, which uses quoted bids only; put-entry-lib.ts runs the accounts; put-entry-profile.ts and put-entry-dataset.ts build these files.
 
 ## The question
 If you sell puts on a stock you want to own, do you end up better or worse off than if you simply bought the stock with the same money every month?
 
 ## The plan tested
-On each monthly entry day, new money arrives: cash for one put (strike x 100) plus stock worth 10% of that cash, bought at once. The put is the listed expiration closest to 30 days out (21 to 40 days) at the strike closest to 0.20 delta (roughly the chance the market gives of the put being assigned). The account sells as many whole puts as its uncommitted cash covers, so cash left from earlier premiums and expired puts can back more than one contract. Of each premium, 20% buys shares and 80% stays as cash. A put that finishes below its strike is assigned and the shares are kept. For the ten stocks, an expiration 0 to 3 trading days after an earnings report is skipped (SPY has no earnings reports, so no skip). Puts are sold at the bid at 15:45 New York time, and $0.0065 a share is charged on the sale and on assignment. Cash earns the 13-week Treasury bill rate.
+On each option cycle entry day (roughly monthly), new money arrives: cash for one put (strike x 100) plus stock worth 10% of that cash, bought at once. The put is the listed expiration closest to 30 days out (21 to 40 days) at the strike closest to an absolute delta of 0.20. The account sells as many whole puts as its uncommitted cash covers, so cash left from earlier premiums and expired puts can back more than one contract. Of each net premium, 20% buys shares and 80% stays as cash. A put that finishes below its strike is assigned and the shares are kept. For the ten stocks, an expiration 0 to 3 trading days after an earnings report is skipped (SPY has no earnings reports, so no skip). Puts are sold at the bid at 15:45 New York time, and $0.0065 a share is charged on the sale and on assignment. Cash earns the 13-week Treasury bill rate.
 
 The comparison, "buy monthly", puts exactly the same money into the stock on the same days, with dividends reinvested.
 
 ## Sample
-SPY and the ten largest S&P 500 companies on 4 March 2022 (AAPL, MSFT, GOOGL, AMZN, TSLA, BRK.B, NVDA, META, UNH, JNJ). Entry days from March 2022; every 12-month window ends on or before 18 December 2026. 536 windows in all.
+SPY and the ten largest S&P 500 companies on 4 March 2022 (AAPL, MSFT, GOOGL, AMZN, TSLA, BRK.B, NVDA, META, UNH, JNJ). Entry days from March 2022; every 12-month window ends on or before 18 December 2026. 512 windows in all.
+
+## December correction
+The original export included 24 runs that stopped before the 12-month horizon, 12 each for JNJ and UNH. The corrected export retains the 512 complete rows unchanged, including 46 for SPY. For a weekend anniversary we use the preceding trading day. We recalculated affected summaries from the six-decimal values in starts.csv. Rounding can affect the last decimal. This correction did not rerun the underlying option quotes.
 
 ## Files
 - **starts.csv**: one row per 12-month window. stock_move_12m is the stock's closing price at the end divided by its 15:45 price at the start, minus 1; max_rise / max_drop are the highest and lowest closes in the window on the same basis. plan_vs_buy_monthly is the plan's account value divided by the buy-monthly account value on the end date, minus 1 (0.05 = 5% more). contributions is the number of monthly deposits in the window, paid in whether or not a put could be sold that month; puts_sold and puts_assigned count contracts. Money-weighted return is the annual rate that turns the dated contributions into the end value. Fractions, not percentages.
@@ -28,4 +31,4 @@ SPY and the ten largest S&P 500 companies on 4 March 2022 (AAPL, MSFT, GOOGL, AM
 ## Not included
 Option quotes, strikes, premiums and share prices are vendor data (Massive NBBO quotes; Yahoo prices) and are not redistributed. The code is in Infinitrade's research repository, which is not public yet; with access to those sources and that code, every row can be rebuilt.
 
-Before publication a second model (GPT-6 luna) rebuilt, in its own code from the raw files, all 91 NVDA and SPY rows of starts.csv and every row of stocks.csv and buckets.csv; all matched. The other tickers' rows in starts.csv were not rebuilt independently.
+An independent check of the original export rebuilt the 46 SPY and 45 NVDA runs from raw files. It did not independently replay the other tickers.
