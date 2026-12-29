@@ -1,0 +1,71 @@
+{
+  "name": "iron-condor-real-stop-fills-2026-12",
+  "title": "Iron condor stops: backtest against real quotes (December 2026)",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "description": "Derived results only, dollars per condor. See README.md for definitions, limits and what is withheld.",
+  "resources": [
+    {
+      "name": "trades",
+      "path": "trades.csv",
+      "format": "csv",
+      "description": "One row per priced trade: the backtest against the pre-registered real-quote stop rule.",
+      "schema": {
+        "fields": [
+          {
+            "name": "config",
+            "type": "string"
+          },
+          {
+            "name": "trade",
+            "type": "integer"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "backtest_stopped",
+            "type": "string"
+          },
+          {
+            "name": "backtest_pnl",
+            "type": "number"
+          },
+          {
+            "name": "real_stopped",
+            "type": "string"
+          },
+          {
+            "name": "stop_fill_multiple",
+            "type": "number"
+          },
+          {
+            "name": "real_exit_day",
+            "type": "string"
+          },
+          {
+            "name": "real_exit_time",
+            "type": "string"
+          },
+          {
+            "name": "real_pnl",
+            "type": "number"
+          },
+          {
+            "name": "real_pnl_mid",
+            "type": "number"
+          },
+          {
+            "name": "stop_2x_pnl",
+            "type": "number"
+          }
+        ]
+      }
+    }
+  ]
+}
